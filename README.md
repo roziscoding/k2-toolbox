@@ -15,22 +15,7 @@ Run the script from your host terminal, providing the IP address of the Creality
 ./upgrade_moonraker.sh <Printer_IP>
 ```
 
-If no IP is provided (and you're running interactively), the script will prompt you for one.
-
-### Run directly from GitHub
-You can pipe the script straight into your shell without cloning the repo. Because
-the piped stream occupies stdin, the interactive prompt is unavailable, so pass the
-IP via the `IP` environment variable:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/ranisalt/k2-toolbox/main/upgrade_moonraker.sh | IP=<Printer_IP> bash
-```
-
-Or with `wget`:
-
-```bash
-wget -qO- https://raw.githubusercontent.com/ranisalt/k2-toolbox/main/upgrade_moonraker.sh | IP=<Printer_IP> bash
-```
+If no IP is provided, the script will prompt you for one.
 
 ### Configuration (environment variables)
 All settings can be overridden via environment variables; each falls back to a sensible default:

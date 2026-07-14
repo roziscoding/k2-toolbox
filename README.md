@@ -23,13 +23,13 @@ the piped stream occupies stdin, the interactive prompt is unavailable, so pass 
 IP via the `IP` environment variable:
 
 ```bash
-IP=<Printer_IP> curl -fsSL https://raw.githubusercontent.com/ranisalt/k2-toolbox/main/upgrade_moonraker.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ranisalt/k2-toolbox/main/upgrade_moonraker.sh | IP=<Printer_IP> bash
 ```
 
 Or with `wget`:
 
 ```bash
-IP=<Printer_IP> wget -qO- https://raw.githubusercontent.com/ranisalt/k2-toolbox/main/upgrade_moonraker.sh | bash
+wget -qO- https://raw.githubusercontent.com/ranisalt/k2-toolbox/main/upgrade_moonraker.sh | IP=<Printer_IP> bash
 ```
 
 ### Configuration (environment variables)

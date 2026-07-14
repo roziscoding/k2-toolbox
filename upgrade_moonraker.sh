@@ -2,14 +2,14 @@
 
 set -e
 
-USER="root"
-REPO_URL="https://github.com/Arksine/moonraker"
-ARCHIVE_URL="$REPO_URL/archive/refs/heads/master.tar.gz"
-TARGET_DIR="/usr/share/moonraker"
-PASS="creality_2024"
+REMOTE_USER="${REMOTE_USER:-root}"
+REPO_URL="${REPO_URL:-https://github.com/Arksine/moonraker}"
+ARCHIVE_URL="${ARCHIVE_URL:-$REPO_URL/archive/refs/heads/master.tar.gz}"
+TARGET_DIR="${TARGET_DIR:-/usr/share/moonraker}"
+REMOTE_PASS="${REMOTE_PASS:-creality_2024}"
 
-IP=$1
-if [ -z "$IP" ]; then
+IP="${1:-${IP:-}}"
+if [ -z "$IP" ] && [ -t 0 ]; then
     read -p "Enter printer IP: " IP
 fi
 
@@ -84,10 +84,10 @@ DATE=$(date +%Y%m%d-%H%M%S)
 BACKUP_FILE="$TARGET_DIR-backup-$DATE.tar.gz"
 
 echo "--- Transferring source code ---"
-sshpass -p "$PASS" scp "$SOURCE_TAR" "$USER@$IP:/tmp/moonraker_source.tar.gz"
+sshpass -p "$REMOTE_PASS" scp "$SOURCE_TAR" "$REMOTE_USER@$IP:/tmp/moonraker_source.tar.gz"
 
 echo "--- Executing remote update ---"
-sshpass -p "$PASS" ssh -o "StrictHostKeyChecking=no" "$USER@$IP" <<EOF
+sshpass -p "$REMOTE_PASS" ssh -o "StrictHostKeyChecking=no" "$REMOTE_USER@$IP" <<EOF
     set -e
 
     echo "Extracting tarball..."
